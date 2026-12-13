@@ -1,14 +1,12 @@
 import os
-f,=os.listdir('/input')
-a=open('/input/'+f).read().split()
-os.makedirs('/output',exist_ok=1)
-w=open('/output/'+f[:-2]+'out','w')
-i=1
-while i<len(a):
- r,c=map(int,a[i:i+2]);i+=2;c+=1
- g='#'.join(a[i:i+r])+'#'*c;i+=r
- q={g.find('S')};e=g.find('E');v=q;d=0
- while q and e not in q:
-  q={x+d for x in q for d in(1,-1,c,-c) if g[x+d]!='#'}-v
-  v|=q;d+=1
- print(d*(e in q)or-1,file=w)
+p='/input/';n=os.listdir(p)[0]
+t=open(p+n).read().split();i=1
+o=open('/output/'+n[:-2]+'out','w')
+while t[i:]:
+ r,c=map(int,t[i:i+2]);i+=2;w=c+1
+ g='#'*w+'#'.join(t[i:i+r])+'#'*w;i+=r
+ d={g.index('S'):0};q=[*d]
+ for x in q:
+  for y in(x-1,x+1,x-w,x+w):
+   if g[y]!='#'and y not in d:d[y]=d[x]+1;q+=[y]
+ o.write(f"{d.get(g.index('E'),-1)}\n")
